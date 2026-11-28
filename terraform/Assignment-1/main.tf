@@ -13,25 +13,28 @@ provider "aws" {
 }
 
 module "network" {
-  source       = "./modules/network"
+  source       = "../modules/network"
   my_public_ip = var.my_public_ip
 }
 
 module "iam" {
-  source = "./modules/iam"
+  source = "../modules/iam"
 }
 
 module "ec2" {
-  source = "./modules/ec2"
-  instance_type = var.instance_type
-  db_name       = var.db_name
-  db_user       = var.db_user
-  db_password   = var.db_password
-  db_root_password = var.db_root_password
-  wp_admin_user    = var.wp_admin_user
-  wp_admin_password = var.wp_admin_password
-  wp_admin_email   = var.wp_admin_email
-  subnet_id = module.network.subnet_id
-  security_group_id = module.network.security_group_id
+  source = "../modules/ec2"
+  user_data = templatefile("${path.module}/templates/user_data.sh.tftpl", {
+    db_name           = var.db_name
+    db_user           = var.db_user
+    db_password       = var.db_password
+    db_root_password  = var.db_root_password
+    wp_admin_user     = var.wp_admin_user
+    wp_admin_password = var.wp_admin_password
+    wp_admin_email    = var.wp_admin_email
+  })
+  subnet_id           = module.network.subnet_id
+  security_group_id   = module.network.security_group_id
   instance_profile_id = module.iam.instance_profile_id
+  instance_type       = var.instance_type
+
 }

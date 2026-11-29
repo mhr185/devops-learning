@@ -12,7 +12,7 @@ data "aws_iam_policy_document" "assume_role" {
 }
 
 resource "aws_iam_role" "terraform_ssm_role" {
-  name               = "terraform_ssm_role"
+  name               = "${var.iam_name_tag}_terraform_ssm_role"
   assume_role_policy = data.aws_iam_policy_document.assume_role.json
 }
 
@@ -22,7 +22,7 @@ resource "aws_iam_role_policy_attachment" "ssm_policy_attachment" {
 }
 
 resource "aws_iam_instance_profile" "terraform_ssm_instance_profile" {
-  name = "terraform_ssm_instance_profile"
+  name = "${var.iam_name_tag}_terraform_ssm_instance_profile"
   role = aws_iam_role.terraform_ssm_role.name
 }
 

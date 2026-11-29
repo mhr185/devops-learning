@@ -1,0 +1,13 @@
+#cloud-config
+# Package management
+package_update: true
+package_upgrade: true
+packages:
+  - httpd
+  - wget
+  - php-fpm
+  - php-mysqli 
+  - php-json 
+  - php 
+  - php-devel
+  - mariadb105-server

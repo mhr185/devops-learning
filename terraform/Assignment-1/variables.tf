@@ -57,3 +57,8 @@ variable "wp_admin_email" {
   type        = string
   sensitive   = true
 }
+
+variable "name_tag" {
+  description = "Declare different name tags depending on assignment"
+  type = string
+}

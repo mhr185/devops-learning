@@ -3,7 +3,7 @@ resource "aws_vpc" "terraform_vpc" {
   instance_tenancy = "default"
 
   tags = {
-    Name = "Assignment 1 VPC"
+    Name = "${var.name_tag} VPC" 
   }
 }
 
@@ -11,7 +11,7 @@ resource "aws_internet_gateway" "terraform_gw" {
   vpc_id     = aws_vpc.terraform_vpc.id
   depends_on = [aws_vpc.terraform_vpc]
   tags = {
-    Name = "Assignment 1 Internet Gateway"
+    Name = "${var.name_tag} Internet Gateway"
   }
 }
 
@@ -24,17 +24,16 @@ resource "aws_route_table" "terraform_route_table" {
   }
 
   tags = {
-    Name = "Assignment 1 Route Table"
+    Name = "${var.name_tag} Route Table"
   }
 }
-
 
 resource "aws_subnet" "terraform_pub_subnet" {
   vpc_id     = aws_vpc.terraform_vpc.id
   cidr_block = "10.1.1.0/24"
 
   tags = {
-    Name = "Assignment 1 Public Subnet"
+    Name = "${var.name_tag} Public Subnet"
   }
 }
 

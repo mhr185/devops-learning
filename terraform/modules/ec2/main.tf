@@ -8,6 +8,6 @@ resource "aws_instance" "wordpress" {
 user_data = var.user_data
 user_data_replace_on_change = true
   tags = {
-    Name = "Assignment 1"
+    Name = "${var.name_tag}"
   }
 }

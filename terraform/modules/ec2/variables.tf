@@ -28,3 +28,8 @@ variable "user_data" {
   description = "Rendered user data (bash script or cloud-config) for the instance"
   type        = string
 }
+
+variable "name_tag" {
+  description = "Declare different name tags depending on assignment"
+  type = string
+}

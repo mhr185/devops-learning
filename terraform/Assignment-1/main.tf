@@ -15,6 +15,7 @@ provider "aws" {
 module "network" {
   source       = "../modules/network"
   my_public_ip = var.my_public_ip
+  name_tag = var.name_tag
 }
 
 module "iam" {
@@ -36,5 +37,5 @@ module "ec2" {
   security_group_id   = module.network.security_group_id
   instance_profile_id = module.iam.instance_profile_id
   instance_type       = var.instance_type
-
+  name_tag = var.name_tag
 }

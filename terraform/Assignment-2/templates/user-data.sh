@@ -51,12 +51,12 @@ sed -i "s/username_here/${db_user}/" wp-config.php
 sed -i "s/password_here/${db_password}/" wp-config.php
 # DB_HOST is already 'localhost' in the sample, so nothing to change
 chown -R apache:apache /var/www
-sudo -u apache wp core install --url=http://$PUBLIC_IPV4 --title="Assignment 1" --admin_user=${wp_admin_user} --admin_password=${wp_admin_password} --admin_email=${wp_admin_email}
+sudo -u apache wp core install --url=http://$PUBLIC_IPV4 --title="Assignment 2" --admin_user=${wp_admin_user} --admin_password=${wp_admin_password} --admin_email=${wp_admin_email}
 sudo -u apache wp theme install astra --activate
 # Replace the default "Hello world!" post with a project write-up
 sudo -u apache wp post update 1 \
-  --post_title="Terraform Assignment 1" \
-  --post_content="Welcome to the public endpoint for my Terraform Assignment 1. This WordPress instance has been provisioned using Terraform to manage the infrastructure, including the VPC, security groups, IAM roles and the EC2 instance."
+  --post_title="Terraform Assignment 2" \
+  --post_content="Welcome to the public endpoint for my Terraform Assignment 2. This WordPress instance has been provisioned using Terraform to manage the infrastructure, including the VPC, security groups, IAM roles and the EC2 instance."
 
 # Clean URLs instead of ?p=123
 sudo -u apache wp rewrite structure '/%postname%/'

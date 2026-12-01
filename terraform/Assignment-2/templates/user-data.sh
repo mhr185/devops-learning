@@ -69,16 +69,13 @@ sudo -u apache wp core install \
 --skip-email
 sudo -u apache wp theme install astra --activate
 
-# Replace the default "Hello world!" post with a project write-up
-sudo -u apache wp post update 1 \
-  --post_title="Terraform Assignment 2" \
-  --post_content="Welcome to the public endpoint for my Terraform Assignment 2. This WordPress instance has been provisioned using Terraform to manage the infrastructure, including the VPC, security groups, IAM roles and the EC2 instance."
+# Static homepage from the file cloud-init wrote
+HOME_ID=$(sudo -u apache wp post create /run/wp-setup/home.html \
+  --post_type=page --post_title="Home" --post_status=publish --porcelain)
+sudo -u apache wp option update show_on_front page
+sudo -u apache wp option update page_on_front "$HOME_ID"
 
-# Clean URLs instead of ?p=123
+# Remove default "Hello world!" post and "Sample Page"
+sudo -u apache wp post delete 1 2 --force
+
 sudo -u apache wp rewrite structure '/%postname%/'
-
-# Unique salts, fresh for every build
-#curl -s https://api.wordpress.org/secret-key/1.1/salt/ > /tmp/wp-salts
-#sed -i "/put your unique phrase here/d" wp-config.php
-#sed -i "/Add any custom values/r /tmp/wp-salts" wp-config.php
-#rm /tmp/wp-salts

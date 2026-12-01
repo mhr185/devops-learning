@@ -15,7 +15,7 @@ packages:
 write_files:
   - path: /run/wp-setup/home.html
     content: |
-      <h2>Terraform Assignment 2 – EC2 with Cloud-Init</h2>
+      <h2>Terraform Assignment 2 - EC2 with Cloud-Init</h2>
       <p>This WordPress site was deployed with no manual steps. Terraform built the infrastructure and cloud-init configured the server on first boot.</p>
       <h3>What Terraform built</h3>
       <ul>
@@ -28,4 +28,3 @@ write_files:
         <li><strong>cloud-config YAML:</strong> installed packages and wrote this page</li>
         <li><strong>bash script:</strong> MariaDB setup and WordPress install via WP-CLI</li>
       </ul>
-      

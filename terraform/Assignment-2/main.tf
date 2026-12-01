@@ -4,6 +4,10 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 6.0"
     }
+    cloudinit = {
+      source  = "hashicorp/cloudinit"
+      version = "~> 2.0"
+    }
   }
 }
 
@@ -26,15 +30,7 @@ module "iam" {
 
 module "ec2" {
   source = "../modules/ec2"
-  user_data = templatefile("${path.module}/templates/cloud-config.yaml", {
-    #db_name           = var.db_name
-    #db_user           = var.db_user
-    #db_password       = var.db_password
-    #db_root_password  = var.db_root_password
-    #wp_admin_user     = var.wp_admin_user
-    #wp_admin_password = var.wp_admin_password
-    #wp_admin_email    = var.wp_admin_email
-  })
+  user_data = data.cloudinit_config.wordpress.rendered
   subnet_id           = module.network.subnet_id
   security_group_id   = module.network.security_group_id
   instance_profile_id = module.iam.instance_profile_id

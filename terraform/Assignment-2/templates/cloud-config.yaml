@@ -12,15 +12,14 @@ packages:
   - php-devel
   - mariadb105-server
 
-runcmd:
-  - [systemctl, enable, --now, httpd]
-  - [systemctl, enable, --now, mariadb]
-  - [mkdir, -p, /run/wp-setup]
-  - [curl, -o, /run/wp-setup/wp-cli.phar, https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar]
-  - [chmod, +x, /run/wp-setup/wp-cli.phar]
-  - [mv, /run/wp-setup/wp-cli.phar, /usr/local/bin/wp]
-  - | 
-    TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
-    PUBLIC_IPV4=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" "http://169.254.169.254/latest/meta-data/public-ipv4")
-    echo "PUBLIC_IPV4=$PUBLIC_IPV4"
-    echo "TOKEN=$TOKEN"
+#runcmd:
+ #- [systemctl, enable, --now, mariadb]
+ # - [mkdir, -p, /run/wp-setup]
+ # - [curl, -o, /run/wp-setup/wp-cli.phar, https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar]
+ # - [chmod, +x, /run/wp-setup/wp-cli.phar]
+ # - [mv, /run/wp-setup/wp-cli.phar, /usr/local/bin/wp]
+ # - | 
+  #  TOKEN=$(curl -s -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+  #  PUBLIC_IPV4=$(curl -s -H "X-aws-ec2-metadata-token: $TOKEN" "http://169.254.169.254/latest/meta-data/public-ipv4")
+  #  echo "PUBLIC_IPV4=$PUBLIC_IPV4"
+  #  echo "TOKEN=$TOKEN"

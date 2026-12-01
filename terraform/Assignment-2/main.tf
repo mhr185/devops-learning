@@ -30,7 +30,7 @@ module "iam" {
 
 module "ec2" {
   source = "../modules/ec2"
-  user_data = data.cloudinit_config.wordpress.rendered
+  user_data_base64 = data.cloudinit_config.wordpress.rendered
   subnet_id           = module.network.subnet_id
   security_group_id   = module.network.security_group_id
   instance_profile_id = module.iam.instance_profile_id

@@ -1,6 +1,6 @@
 data "cloudinit_config" "wordpress" {
-  gzip          = false
-  base64_encode = false
+  gzip          = true
+  base64_encode = true
 
   part {
     filename     = "user-data.sh"

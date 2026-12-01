@@ -5,6 +5,7 @@ resource "aws_instance" "wordpress" {
   vpc_security_group_ids      = [var.security_group_id]
   iam_instance_profile        = var.instance_profile_id
   associate_public_ip_address = true
+user_data_base64  = var.user_data_base64
 user_data = var.user_data
 user_data_replace_on_change = true
   tags = {

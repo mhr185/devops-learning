@@ -27,6 +27,13 @@ variable "instance_profile_id" {
 variable "user_data" {
   description = "Rendered user data (bash script or cloud-config) for the instance"
   type        = string
+  default     = null
+}
+
+variable "user_data_base64" {
+  description = "Base64 encoded user data for the instance"
+  type        = string
+  default     = null
 }
 
 variable "name_tag" {

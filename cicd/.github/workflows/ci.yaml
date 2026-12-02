@@ -8,5 +8,5 @@
       steps:
         - name: checkout code
           uses: actions/checkout@v2
-        -name: we are testing the cicd workflow
+        - name: we are testing the cicd workflow
           run: echo "Hello World"

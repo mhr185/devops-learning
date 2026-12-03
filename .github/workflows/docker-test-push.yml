@@ -2,8 +2,6 @@ name: Docker Test and Push Workflow
 
 on:
   push:
-    paths:
-      - 'docker/Challenge/**'
 
 env:
   TEST_TAG: mhr28/arabic-counter-pro:test

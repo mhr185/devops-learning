@@ -2,16 +2,12 @@ name: Docker Test and Push Workflow
 
 on:
   push:
+    branches:
+      - main
     paths:
       - 'docker/Challenge/**'
       - '.github/workflows/docker-test-push.yml'
   workflow_dispatch:
-    inputs:
-      dockerhub-username:
-        description: 'Docker Hub Username'
-        required: true
-        default: '${vars.DOCKERHUB_USERNAME}'
-        
 
 env:
   TEST_TAG: mhr28/arabic-counter-pro:test
@@ -46,7 +42,7 @@ jobs:
       - name: Test
         run: |
           docker run --rm ${{ env.TEST_TAG }}
-          docker stop ${{ env.TEST_TAG }}
+          curl -s http://localhost:5000/ | grep "Welcome to Arabic Counter Pro"
      
       - name: Tests success notification
         run: echo "Tests completed successfully!"    

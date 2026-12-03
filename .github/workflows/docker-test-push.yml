@@ -24,14 +24,12 @@ jobs:
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
-        with:
-          file: ./docker/Challenge/dockerfile
       
       - name: Build and export to Docker
         uses: docker/build-push-action@v7
         with:
           load: true
-          file: ./docker/Challenge/dockerfile
+          context: ./docker/Challenge
           tags: ${{ env.TEST_TAG }}
 
       - name: Test

@@ -19,7 +19,7 @@ jobs:
         - name: Build
           uses: docker/build-push-action@v7
           with:
-            context: ./docker/Challenge
+            context: ./docker/Challenge/**
             tags: ${{ env.TEST_TAG }}
             username: ${{ vars.DOCKERHUB_USERNAME }}
             password: ${{ secrets.DOCKERHUB_TOKEN }}
@@ -34,7 +34,7 @@ jobs:
           uses: docker/build-push-action@v7
           with:
             load: true
-            context: ./docker/Challenge
+            context: ./docker/Challenge/**
             tags: ${{ env.TEST_TAG }}
 
         - name: Test
@@ -46,5 +46,5 @@ jobs:
           with:
             platforms: linux/amd64,linux/arm64
             push: true
-            context: ./docker/Challenge
+            context: ./docker/Challenge/**
             tags: ${{ env.LATEST_TAG }}

@@ -2,47 +2,55 @@ name: Docker Test and Push Workflow
 
 on:
   push:
+    paths:
+      - 'docker/Challenge/**'
+      - '.github/workflows/docker-test-push.yml'
+  workflow_dispatch:
+    inputs:
+      dockerhub-username:
+        description: 'Docker Hub Username'
+        required: true
+        default: '${vars.DOCKERHUB_USERNAME}'
+        
 
 env:
   TEST_TAG: mhr28/arabic-counter-pro:test
   LATEST_TAG: mhr28/arabic-counter-pro:latest
 
-jobs:
-   build:
-      runs-on: ubuntu-latest
-      steps:
-        - name: checkout code
-          uses: actions/checkout@v7
+jobs: 
+  docker:
+     runs-on: ubuntu-latest
+     steps:
+      - name: checkout code
+        uses: actions/checkout@v7
+  
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-        - name: Build
-          uses: docker/build-push-action@v7
-          with:
-            context: ./docker/Challenge/**
-            tags: ${{ env.TEST_TAG }}
-            username: ${{ vars.DOCKERHUB_USERNAME }}
-            password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
 
-        - name: Set up QEMU
-          uses: docker/setup-qemu-action@v4
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
 
-        - name: Set up Docker Buildx
-          uses: docker/setup-buildx-action@v4
-      
-        - name: Build and export to Docker
-          uses: docker/build-push-action@v7
-          with:
-            load: true
-            context: ./docker/Challenge/**
-            tags: ${{ env.TEST_TAG }}
+      - name: Build and export to Docker
+        uses: docker/build-push-action@v7
+        with:
+          load: true
+          context: ./docker/Challenge/
+          tags: ${{ env.TEST_TAG }}
 
-        - name: Test
-          run: |
-           docker run --rm ${{ env.TEST_TAG }}
+      - name: Test
+        run: |
+          docker run --rm ${{ env.TEST_TAG }}
 
-        - name: Build and push
-          uses: docker/build-push-action@v7
-          with:
-            platforms: linux/amd64,linux/arm64
-            push: true
-            context: ./docker/Challenge/**
-            tags: ${{ env.LATEST_TAG }}
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          platforms: linux/amd64,linux/arm64
+          push: true
+          context: ./docker/Challenge/
+          tags: ${{ env.LATEST_TAG }}

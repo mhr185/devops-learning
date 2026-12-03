@@ -41,8 +41,7 @@ jobs:
 
       - name: Test
         run: |
-          docker run -d -p 5000:5000 ${{ env.TEST_TAG }}
-          pause 10
+          docker run -d -p 5000:5000 --healthcmd "curl -f http://localhost:5000/ || exit 1" ${{ env.TEST_TAG }}
           curl http://localhost:5000/ | grep "Welcome to Arabic Counter Pro"
      
       - name: Tests success notification

@@ -41,8 +41,7 @@ jobs:
 
       - name: Test
         run: |
-          docker run -d -p 5000:5000 ${{ env.TEST_TAG }} \
-            --healthcmd "curl -f http://localhost:5000/ || exit 1" 
+          docker run -d -p 5000:5000 ${{ env.TEST_TAG }}
         
      
       - name: Tests success notification

@@ -42,7 +42,7 @@ jobs:
       - name: Test
         run: |
           docker run --rm -d ${{ env.TEST_TAG }}
-          docker logs ${{ env.TEST_TAG }}
+          docker logs $(docker ps -q --filter ancestor=${{ env.TEST_TAG }})
           curl -s http://localhost:5000/ | grep "Welcome to Arabic Counter Pro"
      
       - name: Tests success notification

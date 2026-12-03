@@ -46,6 +46,10 @@ jobs:
       - name: Test
         run: |
           docker run --rm ${{ env.TEST_TAG }}
+     
+      - name: Tests success notification
+        run: echo "Tests completed successfully!"    
+        if: success()
 
       - name: Build and push
         uses: docker/build-push-action@v7
@@ -54,3 +58,7 @@ jobs:
           push: true
           context: ./docker/Challenge/
           tags: ${{ env.LATEST_TAG }}
+      
+      - name: Push success notification
+        run: echo "Image pushed successfully!"    
+        if: success()

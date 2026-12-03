@@ -41,8 +41,9 @@ jobs:
 
       - name: Test
         run: |
-          docker run --rm -d -p 5000:5000 ${{ env.TEST_TAG }}
-          curl -s http://localhost:5000/ | grep "Welcome to Arabic Counter Pro"
+          docker run -d -p 5000:5000 ${{ env.TEST_TAG }}
+          pause 10
+          curl http://localhost:5000/ | grep "Welcome to Arabic Counter Pro"
      
       - name: Tests success notification
         run: echo "Tests completed successfully!"    

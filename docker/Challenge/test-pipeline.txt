@@ -1,7 +1,0 @@
-test docker-test-push.yml
-again
-again
-again
-again
-again
-again

@@ -5,6 +5,7 @@ terraform {
       version = "~> 6.0"
     }
   }
+  required_version = ">= 1.17.0"
 }
 
 # Configure the AWS Provider
@@ -40,4 +41,5 @@ module "ec2" {
   instance_profile_id = module.iam.instance_profile_id
   instance_type       = var.instance_type
   name_tag = var.name_tag
+  ami_id = var.ami_id
 }

@@ -8,15 +8,7 @@ on:
       - 'terraform/**'
       - '.github/workflows/terraform-lint.yml'
   workflow_dispatch:
-    inputs:
-      folder-lint:
-        description: 'Folder to lint'
-        required: true
-        default: 'terraform/Assignment-1'
-        type: choice
-        options:
-        - 'terraform/Assignment-1'
-        - 'terraform/Assignment-2'
+
 
 defaults:
   run:
@@ -27,6 +19,9 @@ jobs:
   terraform:
     runs-on: ubuntu-latest
     
+    strategy:
+      matrix:
+        folder-list: ['/terraform/Assignment-1', '/terraform/Assignment-2']
     steps:
       - name: Checkout repository 
         uses: actions/checkout@v7
@@ -35,18 +30,23 @@ jobs:
         uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: 1.17.3  
-            
-      - name: Terraform fmt
-        id: fmt
-        run: terraform fmt -check -recursive -diff -no-color
-        continue-on-error: true   
-        
+          
+      - name: Setup TFLint
+        uses: terraform-linters/setup-tflint@v6
+        with:
+          tflint_version: v0.66.0
+    
+      - name: Show version
+        run: tflint --version
+
+      - name: Init TFLint
+        run: tflint --init
+      
+      - name: Run TFLint
+        run: tflint -f compact
+
       - name: Terraform Init
         id: init
         run: terraform init -input=false
-        with:
-          working-directory: ${{ matrix.folder-lint }}
-
-      - name: Terraform Validate 
-        id: validate
-        run: terraform validate -no-color
+              
+    

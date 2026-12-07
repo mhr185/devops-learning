@@ -38,7 +38,7 @@ jobs:
             
       - name: Terraform fmt
         id: fmt
-        run: terraform fmt -check -recursive    
+        run: terraform fmt -check -recursive -diff -no-color   
         
       - name: Terraform Init
         id: init

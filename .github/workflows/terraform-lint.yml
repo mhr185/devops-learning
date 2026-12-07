@@ -8,12 +8,21 @@ on:
       - 'terraform/**'
       - '.github/workflows/terraform-lint.yml'
   workflow_dispatch:
+    inputs:
+      folder-lint:
+        description: 'Folder to lint'
+        required: true
+        default: 'terraform/Assignment-1'
+        type: choice
+        options:
+        - 'terraform/Assignment-1'
+        - 'terraform/Assignment-2'
 
 defaults:
   run:
     shell: bash
-    working-directory: terraform/**  
-
+    working-directory: ./terraform
+    
 jobs:
   terraform:
     runs-on: ubuntu-latest
@@ -29,7 +38,7 @@ jobs:
             
       - name: Terraform fmt
         id: fmt
-        run: terraform fmt -check     
+        run: terraform fmt -check -r    
         
       - name: Terraform Init
         id: init

@@ -8,12 +8,6 @@ on:
       - 'terraform/**'
       - '.github/workflows/terraform-lint.yml'
   workflow_dispatch:
-
-
-defaults:
-  run:
-    shell: bash
-    working-directory: ./terraform
     
 jobs:
   terraform:
@@ -21,7 +15,13 @@ jobs:
     
     strategy:
       matrix:
-        folder-list: ['/terraform/Assignment-1', '/terraform/Assignment-2']
+        folder-list: ['./terraform/Assignment-1', './terraform/Assignment-2']
+
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ matrix.folder-list }}
+        
     steps:
       - name: Checkout repository 
         uses: actions/checkout@v7
